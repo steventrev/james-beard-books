@@ -22,6 +22,7 @@
     emptyState: document.getElementById("empty-state"),
     errorState: document.getElementById("error-state"),
     bestBookNote: document.getElementById("best-book-note"),
+    themeToggle: document.getElementById("theme-toggle"),
     resetBtn: document.getElementById("reset-btn"),
     filterYear: document.getElementById("filter-year"),
     filterCategory: document.getElementById("filter-category"),
@@ -60,6 +61,39 @@
 
     box.append(initials, yr);
     return box;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function showCopiedBadge(cell, isbn) {
+    const existing = cell.querySelector(".copied-badge");
+    if (existing) existing.remove();
+    const badge = document.createElement("span");
+    badge.className = "copied-badge";
+    badge.setAttribute("role", "status");
+    badge.textContent = `Copied ${isbn}`;
+    cell.appendChild(badge);
+    window.setTimeout(() => badge.remove(), 1600);
   }
 
   function buildRow(book) {
@@ -136,12 +170,19 @@
       tdTopic.appendChild(empty);
     }
 
-    // Title (ISBN surfaced cleanly on mouseover)
+    // Title (hover shows ISBN on desktop; tap/click copies ISBN without blocking future links)
     const tdTitle = document.createElement("td");
     tdTitle.className = "title-cell";
     tdTitle.textContent = book.title;
     if (book.isbn) {
-      tdTitle.title = `ISBN: ${book.isbn}`;
+      tdTitle.title = `ISBN: ${book.isbn} (click to copy)`;
+      tdTitle.classList.add("title-copyable");
+      tdTitle.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        copyText(book.isbn)
+          .then(() => showCopiedBadge(tdTitle, book.isbn))
+          .catch(() => {});
+      });
     }
 
     // Author
@@ -316,7 +357,37 @@
     }
   }
 
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("jbf-theme", next);
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+    if (els.themeToggle) {
+      const isDark = next === "dark";
+      els.themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+      els.themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+  }
+
+  function initTheme() {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    applyTheme(current);
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    }
+  }
+
   async function init() {
+    initTheme();
     bindEvents();
     loadMeta();
     try {

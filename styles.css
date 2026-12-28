@@ -1,7 +1,42 @@
-:root {
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151412;
+  --surface: #1e1c19;
+  --surface-subtle: #272420;
+  --row-hover: #24221e;
+  --ink: #f0ebe3;
+  --ink-muted: #b5ada1;
+  --ink-soft: #8d8579;
+  --border: #332f2a;
+  --border-strong: #49433b;
+  --accent: #e07b6d;
+  --accent-soft: #3a2420;
+  --best-bg: #362c14;
+  --best-ink: #f3d078;
+  --best-border: #765c21;
+  --note-bg: #2c2514;
+  --note-ink: #ebd397;
+  --note-border: #695322;
+  --format-bg: #1e2d39;
+  --format-ink: #a8cbe6;
+  --topic-bg: #1e3026;
+  --topic-ink: #a2d3b4;
+  --copied-bg: #1f3528;
+  --copied-ink: #9ed9b3;
+  --cover-ph-1: #2a2621;
+  --cover-ph-2: #211e1a;
+  --focus-ring: rgba(224, 123, 109, 0.22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --radius: 10px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
   --bg: #faf8f4;
   --surface: #ffffff;
   --surface-subtle: #f4f0e8;
+  --row-hover: #fcfaf6;
   --ink: #1f1d1a;
   --ink-muted: #645f57;
   --ink-soft: #857e73;
@@ -9,8 +44,21 @@
   --border-strong: #cfc7b8;
   --accent: #8b2e24;
   --accent-soft: #f6ebe9;
+  --best-bg: #fbf3db;
+  --best-ink: #7d5600;
+  --best-border: #dfbe6f;
+  --note-bg: #fbf3db;
+  --note-ink: #5f4200;
+  --note-border: #dfbe6f;
   --format-bg: #eef2f5;
   --format-ink: #304759;
+  --topic-bg: #edf4ef;
+  --topic-ink: #2c5742;
+  --copied-bg: #e6f2ea;
+  --copied-ink: #215737;
+  --cover-ph-1: #f3ede3;
+  --cover-ph-2: #e7ded0;
+  --focus-ring: rgba(139, 46, 36, 0.12);
   --shadow: 0 1px 2px rgba(31, 29, 26, 0.05), 0 8px 24px rgba(31, 29, 26, 0.04);
   --radius: 10px;
 }
@@ -92,6 +140,31 @@ h1 {
   border-bottom-color: var(--accent);
 }
 
+.theme-toggle {
+  appearance: none;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Main */
 .main-content {
   flex: 1;
@@ -144,11 +217,11 @@ h1 {
 .context-note {
   margin: 0 0 0.85rem;
   padding: 0.65rem 0.9rem;
-  background: #fbf3db;
-  border: 1px solid #dfbe6f;
+  background: var(--note-bg);
+  border: 1px solid var(--note-border);
   border-radius: 8px;
   font-size: 0.86rem;
-  color: #5f4200;
+  color: var(--note-ink);
   line-height: 1.4;
 }
 
@@ -234,7 +307,7 @@ select.col-filter {
 .col-filter:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 46, 36, 0.12);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 /* Header Row */
@@ -298,7 +371,7 @@ th[aria-sort="descending"] .sort-btn {
 }
 
 .books-table tbody tr:hover {
-  background: #fcfaf6;
+  background: var(--row-hover);
 }
 
 .books-table td {
@@ -329,7 +402,7 @@ th[aria-sort="descending"] .sort-btn {
   height: 70px;
   border-radius: 4px;
   border: 1px solid var(--border);
-  background: linear-gradient(155deg, #f3ede3 0%, #e7ded0 100%);
+  background: linear-gradient(155deg, var(--cover-ph-1) 0%, var(--cover-ph-2) 100%);
   color: var(--ink-muted);
   display: flex;
   flex-direction: column;
@@ -376,9 +449,9 @@ th[aria-sort="descending"] .sort-btn {
 }
 
 .category-pill-best {
-  background: #fbf3db;
-  color: #7d5600;
-  border: 1px solid #dfbe6f;
+  background: var(--best-bg);
+  color: var(--best-ink);
+  border: 1px solid var(--best-border);
   font-weight: 700;
 }
 
@@ -395,8 +468,8 @@ th[aria-sort="descending"] .sort-btn {
 
 .topic-pill {
   display: inline-block;
-  background: #edf4ef;
-  color: #2c5742;
+  background: var(--topic-bg);
+  color: var(--topic-ink);
   font-size: 0.77rem;
   font-weight: 600;
   padding: 0.2rem 0.52rem;
@@ -418,6 +491,23 @@ th[aria-sort="descending"] .sort-btn {
 
 .title-cell[title] {
   cursor: help;
+}
+
+.title-cell.title-copyable {
+  cursor: pointer;
+}
+
+.copied-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--copied-bg);
+  color: var(--copied-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 .author-cell {

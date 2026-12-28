@@ -4,11 +4,13 @@ A zero-build static GitHub Pages site indexing every James Beard Foundation **Bo
 
 ## Columns & Controls
 
-- **Cover:** Cached local thumbnail from Open Library (with a styled initials/year fallback when unavailable).
+- **Cover:** Cached local thumbnail (507/507) with a styled initials/year fallback if ever unavailable.
 - **Year:** Dropdown filter + sortable header (defaults to newest first).
-- **Category:** Dropdown filter across 18 distilled 1–2 word categories (the exact historical JBF award name appears as muted subtext beneath each label).
+- **Category:** Dropdown filter across 18 distilled 1–2 word categories (`Best Book (1990–2020)` pinned at top with gold highlight and contextual note); hover any badge for the exact original JBF award name.
 - **Format:** Dropdown filter classified from book summaries (`Cookbook`, `Beverage Guide`, `History & Reference`, `Essays & Memoir`, `Visual & Photo`, `Advocacy & Issues`, `Technique Manual`).
-- **Title / Author:** Live substring search inputs above each column + sortable headers.
+- **Topic:** Dropdown filter across 64 concise cuisine/topic tags sorted by frequency with counts in parentheses.
+- **Title / Author:** Live substring search inputs above each column + sortable headers; hover any **Title** to view its ISBN.
+- **Mobile layout:** Collapses cleanly into stacked book cards with a 2-column filter grid below `768px`.
 
 ## Refreshing the Data
 
@@ -36,7 +38,7 @@ The workflow in [`.github/workflows/update-awards.yml`](.github/workflows/update
 How it stays minimal and safe:
 - It runs `python scripts/fetch_awards.py --only-new --year <current year>`, so it queries **only that year** from JBF's public Algolia index.
 - Books already present in `data/books.json` are **skipped completely** — existing Open Library lookups, cached covers, and manual `data/formats.json` overrides are never requeried or overwritten.
-- Only newly added books are fetched, classified into a **Format**, appended to `data/books.json`, and committed back to the repo (if no new winners exist, nothing is committed).
+- Only newly added books are fetched, classified into a **Format** and **Topic**, appended to `data/books.json`, stamped in `data/meta.json`, and committed back to the repo (if no new winners exist, nothing is committed).
 - GitHub Pages automatically redeploys when the workflow pushes changes.
 
 To manage it in GitHub:
@@ -62,4 +64,5 @@ Then open `http://localhost:8000`.
 ## Credits
 
 - Award data: [James Beard Foundation Past Awards Archive](https://www.jamesbeard.org/awards/search-past-awards)
-- Cover thumbnails and descriptions: [Open Library](https://openlibrary.org/)
+- Cover thumbnails, descriptions, and ISBNs: [Open Library](https://openlibrary.org/) and [Google Books API](https://developers.google.com/books)
+- Live site: [steventrev.github.io/james-beard-books](https://steventrev.github.io/james-beard-books/)

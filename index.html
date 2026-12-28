@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>James Beard Award Book Winners (1990–2026)</title>
   <meta
     name="description"
-    content="Searchable index of James Beard Foundation Book Award winners by year, category, format, title, author, and book cover."
+    content="Searchable index of James Beard Foundation Book Award winners by year, category, format, topic, title, author, and book cover."
   />
+  <script>
+    try {
+      const saved = localStorage.getItem("jbf-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,6 +29,9 @@
           Last updated: <span id="last-updated">12/27/2026</span>
         </p>
       </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+        Light mode
+      </button>
     </div>
   </header>
 
