@@ -1,0 +1,17 @@
+# Local secrets & environments
+.env
+.env.*
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local intermediate data (raw third-party book blurbs & lookup cache)
+data/books_raw.json
+data/fetch_cache.json
+
+# OS files
+.DS_Store
+Thumbs.db

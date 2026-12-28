@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Beard Award Book Winners (1990–2026)</title>
+  <meta
+    name="description"
+    content="Searchable index of James Beard Foundation Book Award winners by year, category, format, title, author, and book cover."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">James Beard Foundation Awards</p>
+        <h1>Book Winners Index</h1>
+        <p class="subtitle">
+          Compiled by <a id="author-link" href="https://github.com/steventrev" target="_blank" rel="noopener noreferrer">Steven Trevino</a><br />
+          Last updated: <span id="last-updated">12/27/2026</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-bar" aria-label="Results summary and reset">
+      <p class="results-summary" id="results-summary" aria-live="polite">Loading book winners…</p>
+      <button type="button" class="reset-btn" id="reset-btn">Reset filters</button>
+    </section>
+
+    <p class="context-note hidden" id="best-book-note" role="status">
+      <strong>Note:</strong> The James Beard Foundation retired the overarching <em>Book of the Year</em> award after 2020 (no ceremony was held in 2021). Winners from 2022 onward are honored under individual categories.
+    </p>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="books-table" id="books-table">
+          <thead>
+            <tr class="filter-row" aria-label="Column filters">
+              <th class="col-cover" aria-label="Cover column"></th>
+              <th class="col-year">
+                <select id="filter-year" class="col-filter" aria-label="Filter by year">
+                  <option value="">All years</option>
+                </select>
+              </th>
+              <th class="col-category">
+                <select id="filter-category" class="col-filter" aria-label="Filter by category">
+                  <option value="">All categories</option>
+                </select>
+              </th>
+              <th class="col-format">
+                <select id="filter-format" class="col-filter" aria-label="Filter by format">
+                  <option value="">All formats</option>
+                </select>
+              </th>
+              <th class="col-topic">
+                <select id="filter-topic" class="col-filter" aria-label="Filter by topic">
+                  <option value="">All topics</option>
+                </select>
+              </th>
+              <th class="col-title">
+                <input
+                  id="filter-title"
+                  class="col-filter"
+                  type="search"
+                  placeholder="Search title…"
+                  aria-label="Filter by title"
+                  autocomplete="off"
+                />
+              </th>
+              <th class="col-author">
+                <input
+                  id="filter-author"
+                  class="col-filter"
+                  type="search"
+                  placeholder="Search author…"
+                  aria-label="Filter by author"
+                  autocomplete="off"
+                />
+              </th>
+            </tr>
+            <tr class="header-row">
+              <th class="col-cover" scope="col">Cover</th>
+              <th class="col-year sortable" scope="col" data-sort="year" aria-sort="descending">
+                <button type="button" class="sort-btn">Year <span class="sort-indicator" aria-hidden="true">▼</span></button>
+              </th>
+              <th class="col-category sortable" scope="col" data-sort="category" aria-sort="none">
+                <button type="button" class="sort-btn">Category <span class="sort-indicator" aria-hidden="true"></span></button>
+              </th>
+              <th class="col-format sortable" scope="col" data-sort="format" aria-sort="none">
+                <button type="button" class="sort-btn">Format <span class="sort-indicator" aria-hidden="true"></span></button>
+              </th>
+              <th class="col-topic sortable" scope="col" data-sort="topic" aria-sort="none">
+                <button type="button" class="sort-btn">Topic <span class="sort-indicator" aria-hidden="true"></span></button>
+              </th>
+              <th class="col-title sortable" scope="col" data-sort="title" aria-sort="none">
+                <button type="button" class="sort-btn">Title <span class="sort-indicator" aria-hidden="true"></span></button>
+              </th>
+              <th class="col-author sortable" scope="col" data-sort="author" aria-sort="none">
+                <button type="button" class="sort-btn">Author <span class="sort-indicator" aria-hidden="true"></span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="books-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p class="empty-title">No matching books found.</p>
+        <p class="empty-subtitle">Try clearing a search box or switching a dropdown back to "All".</p>
+      </div>
+
+      <div class="error-state hidden" id="error-state" role="alert">
+        <p class="empty-title">Could not load book data.</p>
+        <p class="empty-subtitle">Make sure <code>data/books.json</code> is present and served over HTTP(S).</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

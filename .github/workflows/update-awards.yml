@@ -1,0 +1,48 @@
+name: Update James Beard Book Winners
+
+on:
+  schedule:
+    # Run every July 1st at 12:00 UTC (shortly after the mid-June Media Awards ceremony).
+    - cron: "0 12 1 7 *"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Optional specific award year to check (blank = current year)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-books:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch only new book winners for the year
+        env:
+          GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
+          TARGET_YEAR_INPUT: ${{ inputs.year }}
+        run: |
+          TARGET_YEAR="${TARGET_YEAR_INPUT:-$(date -u +%Y)}"
+          echo "Checking James Beard Book Winners for year: ${TARGET_YEAR}"
+          python scripts/fetch_awards.py --only-new --year "${TARGET_YEAR}"
+
+      - name: Commit and push updates if new winners were added
+        run: |
+          if [ -z "$(git status --porcelain data/books.json data/formats.json data/meta.json assets/covers)" ]; then
+            echo "No new winners found; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/books.json data/formats.json data/meta.json assets/covers
+          git commit -m "Update James Beard book winners ($(date -u +%Y-%m-%d))"
+          git push
