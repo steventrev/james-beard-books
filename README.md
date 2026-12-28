@@ -1,6 +1,6 @@
 # James Beard Award Book Winners Index
 
-A fast, searchable index of every James Beard Foundation **Book Award Winner** (1990–present) — built because navigating the official JBF past awards archive is slow, splits co-authors across duplicate rows, renames categories across decades, and omits book covers.
+A fast, searchable index of every **James Beard Foundation (JBF) Book Award Winner** (1990–present) — built because navigating the official JBF past awards archive is slow, splits co-authors across duplicate rows, renames categories across decades, and omits book covers.
 
 **Live site:** [steventrev.github.io/james-beard-books](https://steventrev.github.io/james-beard-books/)
 
