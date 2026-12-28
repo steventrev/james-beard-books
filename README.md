@@ -8,7 +8,7 @@ A fast, searchable index of every **James Beard Foundation (JBF) Book Award Winn
 
 - **Zero-build static site** (`index.html`, `styles.css`, `app.js`, `.nojekyll`) hosted on GitHub Pages.
 - **Columns & filters:** locally cached cover thumbnails, **Year** dropdown, **Category** dropdown (distilled cross-year labels with original JBF names on hover; `Best Book (1990–2020)` pinned at top with a note), **Format** dropdown (classified from book summaries), **Topic** dropdown (concise cuisine/topic tags sorted by count), and **Title / Author** search boxes.
-- **Quality-of-life:** dark mode default with a **Light / Dark** toggle (`localStorage`), tap/click any **Title** box to copy its ISBN (future title links remain unaffected), sortable headers, and a stacked mobile card layout (`<= 768px`).
+- **Quality-of-life:** dark mode default with a **Light / Dark** toggle (`localStorage`), tap/click any **Title** box to copy its ISBN (future title links remain unaffected), sortable headers, single-line category/format/topic pills, and a stacked mobile card layout (`<= 768px`) with collapsible filters and a mobile sort dropdown.
 
 ## Updating Data
 
