@@ -38,7 +38,28 @@
   <main class="container main-content">
     <section class="controls-bar" aria-label="Results summary and reset">
       <p class="results-summary" id="results-summary" aria-live="polite">Loading book winners…</p>
-      <button type="button" class="reset-btn" id="reset-btn">Reset filters</button>
+      <div class="controls-actions">
+        <button
+          type="button"
+          class="mobile-filter-toggle"
+          id="mobile-filter-toggle"
+          aria-expanded="false"
+          aria-controls="filter-row"
+        >
+          Filters
+        </button>
+        <select id="mobile-sort" class="col-filter mobile-sort-select" aria-label="Sort books">
+          <option value="year:desc">Sort: Year (newest)</option>
+          <option value="year:asc">Sort: Year (oldest)</option>
+          <option value="title:asc">Sort: Title (A–Z)</option>
+          <option value="title:desc">Sort: Title (Z–A)</option>
+          <option value="author:asc">Sort: Author (A–Z)</option>
+          <option value="category:asc">Sort: Category (A–Z)</option>
+          <option value="format:asc">Sort: Format (A–Z)</option>
+          <option value="topic:asc">Sort: Topic (A–Z)</option>
+        </select>
+        <button type="button" class="reset-btn" id="reset-btn">Reset filters</button>
+      </div>
     </section>
 
     <p class="context-note hidden" id="best-book-note" role="status">
@@ -49,7 +70,7 @@
       <div class="table-scroll">
         <table class="books-table" id="books-table">
           <thead>
-            <tr class="filter-row" aria-label="Column filters">
+            <tr class="filter-row" id="filter-row" aria-label="Column filters">
               <th class="col-cover" aria-label="Cover column"></th>
               <th class="col-year">
                 <select id="filter-year" class="col-filter" aria-label="Filter by year">

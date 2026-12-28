@@ -24,6 +24,9 @@
     bestBookNote: document.getElementById("best-book-note"),
     themeToggle: document.getElementById("theme-toggle"),
     resetBtn: document.getElementById("reset-btn"),
+    filterRow: document.getElementById("filter-row"),
+    mobileFilterToggle: document.getElementById("mobile-filter-toggle"),
+    mobileSort: document.getElementById("mobile-sort"),
     filterYear: document.getElementById("filter-year"),
     filterCategory: document.getElementById("filter-category"),
     filterFormat: document.getElementById("filter-format"),
@@ -255,6 +258,18 @@
         if (indicator) indicator.textContent = "";
       }
     }
+    if (els.mobileSort) {
+      const value = `${state.sortKey}:${state.sortDir}`;
+      const hasOption = Array.from(els.mobileSort.options).some((opt) => opt.value === value);
+      if (hasOption) els.mobileSort.value = value;
+    }
+  }
+
+  function updateMobileFilterButton() {
+    if (!els.mobileFilterToggle) return;
+    const activeCount = Object.values(state.filters).filter((v) => String(v || "").trim() !== "").length;
+    els.mobileFilterToggle.textContent = activeCount > 0 ? `Filters (${activeCount})` : "Filters";
+    els.mobileFilterToggle.classList.toggle("has-active-filters", activeCount > 0);
   }
 
   function render() {
@@ -281,6 +296,7 @@
       els.bestBookNote.classList.toggle("hidden", state.filters.category !== "Best Book");
     }
     updateSortHeaders();
+    updateMobileFilterButton();
   }
 
   function bindEvents() {
@@ -308,6 +324,24 @@
       state.filters.author = els.filterAuthor.value;
       render();
     });
+
+    if (els.mobileFilterToggle && els.filterRow) {
+      els.mobileFilterToggle.addEventListener("click", () => {
+        const isOpen = els.filterRow.classList.toggle("is-open");
+        els.mobileFilterToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    if (els.mobileSort) {
+      els.mobileSort.addEventListener("change", () => {
+        const [key, dir] = els.mobileSort.value.split(":");
+        if (key && (dir === "asc" || dir === "desc")) {
+          state.sortKey = key;
+          state.sortDir = dir;
+          render();
+        }
+      });
+    }
 
     els.resetBtn.addEventListener("click", () => {
       state.filters = { year: "", category: "", format: "", topic: "", title: "", author: "" };
