@@ -276,6 +276,9 @@ h1 {
 .col-title {
   width: auto;
 }
+.col-link {
+  width: 82px;
+}
 .col-author {
   width: 200px;
 }
@@ -524,6 +527,29 @@ th[aria-sort="descending"] .sort-btn {
   white-space: nowrap;
 }
 
+.link-cell {
+  white-space: nowrap;
+}
+
+.amazon-link {
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.amazon-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+.amazon-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .author-cell {
   color: var(--ink-muted);
   overflow-wrap: break-word;
@@ -551,6 +577,19 @@ th[aria-sort="descending"] .sort-btn {
   margin: 0.35rem 0 0;
   font-size: 0.88rem;
   color: var(--ink-muted);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.1rem 0 1.6rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -649,7 +688,8 @@ th[aria-sort="descending"] .sort-btn {
     border: 0;
     background: transparent;
   }
-  .books-table tr.filter-row th.col-cover {
+  .books-table tr.filter-row th.col-cover,
+  .books-table tr.filter-row th.col-link {
     display: none;
   }
   .books-table tr.filter-row th.col-title,
@@ -693,7 +733,8 @@ th[aria-sort="descending"] .sort-btn {
   .books-table tbody td.year-cell,
   .books-table tbody td.category-cell,
   .books-table tbody td.format-cell,
-  .books-table tbody td.topic-cell {
+  .books-table tbody td.topic-cell,
+  .books-table tbody td.link-cell {
     margin: 0.12rem 0 0;
     flex: 0 0 auto;
     vertical-align: middle;

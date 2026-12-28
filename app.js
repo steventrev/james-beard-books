@@ -99,6 +99,13 @@
     window.setTimeout(() => badge.remove(), 1600);
   }
 
+  const AMAZON_TAG = "steventrev03-20";
+
+  function buildAmazonUrl(book) {
+    const query = String(book.isbn || `${book.title || ""} ${book.author || ""}`).trim();
+    return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&i=stripbooks&tag=${AMAZON_TAG}`;
+  }
+
   function buildRow(book) {
     const tr = document.createElement("tr");
 
@@ -188,12 +195,24 @@
       });
     }
 
+    // URL (Amazon search by ISBN with Associates tag)
+    const tdLink = document.createElement("td");
+    tdLink.className = "link-cell";
+    const amazonLink = document.createElement("a");
+    amazonLink.className = "amazon-link";
+    amazonLink.href = buildAmazonUrl(book);
+    amazonLink.target = "_blank";
+    amazonLink.rel = "noopener noreferrer sponsored";
+    amazonLink.textContent = "Amazon";
+    amazonLink.setAttribute("aria-label", `View ${book.title} on Amazon`);
+    tdLink.appendChild(amazonLink);
+
     // Author
     const tdAuthor = document.createElement("td");
     tdAuthor.className = "author-cell";
     tdAuthor.textContent = book.author || "—";
 
-    tr.append(tdCover, tdYear, tdCategory, tdFormat, tdTopic, tdTitle, tdAuthor);
+    tr.append(tdCover, tdYear, tdCategory, tdFormat, tdTopic, tdTitle, tdLink, tdAuthor);
     return tr;
   }
 
