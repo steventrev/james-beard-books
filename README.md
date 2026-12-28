@@ -35,3 +35,5 @@ Set `GOOGLE_BOOKS_API_KEY` locally (or as a GitHub Actions secret) to enable Goo
 ## Credits
 
 Award data from the [James Beard Foundation Past Awards Archive](https://www.jamesbeard.org/awards/search-past-awards). Covers, descriptions, and ISBNs via [Open Library](https://openlibrary.org/) and [Google Books API](https://developers.google.com/books).
+
+Built with AI assistance (Gemini Helium).
